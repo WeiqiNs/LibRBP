@@ -1,7 +1,7 @@
 # RELIC based Bilinear Pairing Library (LibRBP)
 
 [![LibRBP CI](https://github.com/WeiqiNs/LibRBP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WeiqiNs/LibRBP/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/WeiqiNs/LibRBP/graph/badge.svg?token=U1HZR28Q1Y)](https://codecov.io/gh/WeiqiNs/LibRBP)
+[![codecov](https://codecov.io/gh/WeiqiNs/LibRBP/graph/badge.svg)](https://codecov.io/gh/WeiqiNs/LibRBP)
 
 A typed, thread-safe C++20 library for pairing-based cryptography on
 [RELIC](https://github.com/relic-toolkit/relic): bilinear pairings, group and field arithmetic, hashing to curves,
