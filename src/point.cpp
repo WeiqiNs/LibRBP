@@ -121,7 +121,8 @@ namespace rbp{
         if (bytes.size() == 1 && bytes.front() == 0) return r;
         clear_relic_error();
         Ops<S>::read_bin(raw(r), bytes);
-        if (relic_failed() || !Ops<S>::is_valid(raw(r))){
+        // RELIC stores infinity as (0, 0), so is_valid mistakes SS1536's order-2 point there for the identity.
+        if (relic_failed() || !Ops<S>::is_valid(raw(r)) || r == Point()){
             throw DecodeError(std::string(Ops<S>::name) + " encoding is not a point of the prime-order subgroup");
         }
         return r;

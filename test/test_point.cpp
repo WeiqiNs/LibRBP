@@ -71,6 +71,11 @@ TYPED_TEST(PointTest, DecodingRejectsInvalidEncodings){
         off_subgroup.back() = *fixture.off_subgroup_x;
         EXPECT_THROW((void)P::from_bytes(off_subgroup), DecodeError);
     }
+    for (const std::uint8_t prefix : {0x02, 0x03}){
+        Bytes zero_x(fixture.compressed_size, 0);
+        zero_x.front() = prefix;
+        EXPECT_THROW((void)P::from_bytes(zero_x), DecodeError);
+    }
     EXPECT_THROW((void)P::from_bytes(ByteView(valid).first(valid.size() - 1)), DecodeError);
     EXPECT_THROW((void)P::from_bytes(Bytes{1}), DecodeError);
     auto bad_prefix = valid;
