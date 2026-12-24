@@ -33,7 +33,9 @@ namespace rbp{
         if (bytes.size() != encoded_size) throw DecodeError("Gt encoding has the wrong length");
         clear_relic_error();
         gt_read_bin(raw(r), bytes.data(), bytes.size());
-        if (relic_failed() || !(gt_is_unity(raw(r)) || gt_is_valid(raw(r)))){
+        // RELIC's membership test accepts zero on some curves. inverse() conjugates, so only norm-1 elements pass here.
+        const bool unit_norm = (r * r.inverse()).is_one();
+        if (relic_failed() || !unit_norm || !(r.is_one() || gt_is_valid(raw(r)))){
             throw DecodeError("Gt encoding is not an element of the order-r subgroup");
         }
         return r;

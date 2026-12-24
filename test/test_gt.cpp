@@ -49,6 +49,7 @@ TYPED_TEST(GtTest, DecodingRejectsInvalidEncodings){
     auto outside = valid;
     outside.back() ^= 0x01;
     EXPECT_THROW((void)T::from_bytes(outside), DecodeError);
+    EXPECT_THROW((void)T::from_bytes(Bytes(valid.size(), 0)), DecodeError);
     EXPECT_THROW((void)T::from_bytes(Bytes(valid.size(), 0xFF)), DecodeError);
     EXPECT_THROW((void)T::from_bytes(ByteView(valid).first(valid.size() - 1)), DecodeError);
 }

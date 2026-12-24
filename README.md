@@ -22,10 +22,8 @@ bool bilinear(){
 int main(){ return bilinear<rbp::BLS12_381>() && bilinear<rbp::SS1536>() ? 0 : 1; }
 ```
 
-The example checks the bilinearity identity e(aP, bQ) = e(P, Q)^ab on two curves. That identity, multiplying two
-secrets "in the exponent" exactly once, is what pairing-based schemes such as BLS signatures, identity-based
-encryption, functional encryption and zk-SNARKs are built on, and the groups `G1`, `G2`, `Gt` and the scalar field
-`Zp` are the vocabulary those papers use.
+The example checks the bilinearity identity e(aP, bQ) = e(P, Q)^ab on two curves. BLS signatures, identity-based
+encryption, functional encryption and pairing-based zk-SNARKs all rest on it.
 
 ## Highlights
 
@@ -39,7 +37,7 @@ encryption, functional encryption and zk-SNARKs are built on, and the groups `G1
 - **Safe at the boundary.** Every decode checks length and subgroup membership, and errors are typed (`ShapeError`,
   `DecodeError`, `NotInvertible`, `RelicError`).
 - **100% line coverage**, plus CI checks that no RELIC symbol leaks from a library. Each library's SONAME carries a
-  hash of its RELIC layout, so one rebuilt with a different layout refuses to load under binaries built for the old.
+  hash of its RELIC layout, so binaries refuse to load one rebuilt with a different layout.
 
 ## Curves
 
@@ -57,17 +55,19 @@ encryption, functional encryption and zk-SNARKs are built on, and the groups `G1
 - `Vector<C>` and `Matrix<C>` with products, transpose, determinant and inverse.
 - `std::format` and `operator<<` support, so test failures print readable values.
 
-LibRBP is for research prototypes and makes no constant-time guarantees.
+LibRBP is for research prototypes and makes no constant-time guarantees. A process forked after a curve's first use
+repeats its parent's random values; call `seed` with fresh entropy in the child.
 
 ## Build and test
 
-Linux, CMake 3.25+, a C++20 compiler, GMP (`libgmp-dev`) and git. RELIC is fetched and built once per curve.
+Linux, CMake 3.25+, a C++20 compiler with `<format>` (GCC 13+), GMP (`libgmp-dev`) and git. RELIC is
+fetched and built once per curve.
 
 ```bash
 cmake -B build -S .
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-cmake --install build
+sudo cmake --install build    # or --prefix <dir>, then -DCMAKE_PREFIX_PATH=<dir>
 ```
 
 Then, from another CMake project:
@@ -77,5 +77,5 @@ find_package(RBP REQUIRED COMPONENTS bls12_381 ss1536)
 target_link_libraries(app PRIVATE RBP::RBP)
 ```
 
-`RBP_CURVES` picks the curves to build, and `cmake/RBPCurves.cmake` registers new ones. `docker build -t librbp .`
-builds and tests everything from scratch, and [demo](demo) is a complete consumer.
+`-DRBP_CURVES="bls12_381;bn254"` builds only those curves, and `cmake/RBPCurves.cmake` registers new ones.
+`docker build -t librbp .` builds and tests everything from scratch, and [demo](demo) is a complete consumer.
